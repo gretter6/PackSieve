@@ -67,6 +67,7 @@ PackSieve/
 ├── zip_service.py       # ZIP logic, exclusions, and progress
 ├── requirements.txt     # Python dependencies
 ├── build_windows.bat    # Windows build script
+├── LICENSE              # MIT license
 ├── README.md
 └── assets/
     └── app_icon.svg     # Existing Lucide Archive icon
@@ -119,6 +120,10 @@ magick assets\app_icon.png -define icon:auto-resize=256,128,64,48,32,16 assets\a
 ```
 
 The build script uses `assets\app_icon.ico` if it exists. If you skip the conversion, it builds the application without a custom icon.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ## Current notes and limitations
 
