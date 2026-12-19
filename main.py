@@ -1,6 +1,6 @@
-"""Point d'entrée de ZipDrop."""
-from ui import ZipDropApp
+"""Point d'entrée de PackSieve."""
+from ui import PackSieveApp
 
 if __name__ == "__main__":
-    app = ZipDropApp()
+    app = PackSieveApp()
     app.mainloop()

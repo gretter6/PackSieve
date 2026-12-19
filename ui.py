@@ -1,4 +1,4 @@
-"""Interface graphique de ZipDrop."""
+"""Interface graphique de PackSieve."""
 from __future__ import annotations
 
 import queue
@@ -16,10 +16,10 @@ ctk.set_appearance_mode("System")
 ctk.set_default_color_theme("blue")
 
 
-class ZipDropApp(TkinterDnD.Tk):
+class PackSieveApp(TkinterDnD.Tk):
     def __init__(self):
         super().__init__()
-        self.title("ZipDrop")
+        self.title("PackSieve")
         self.geometry("760x700")
         self.minsize(620, 620)
         self.configure(bg="#10141d")
@@ -46,7 +46,7 @@ class ZipDropApp(TkinterDnD.Tk):
 
         header = ctk.CTkFrame(page, fg_color="transparent")
         header.pack(fill="x", padx=30, pady=(25, 16))
-        ctk.CTkLabel(header, text="ZipDrop", font=ctk.CTkFont(size=28, weight="bold")).pack(anchor="w")
+        ctk.CTkLabel(header, text="PackSieve", font=ctk.CTkFont(size=28, weight="bold")).pack(anchor="w")
         ctk.CTkLabel(
             header, text="Compressez un dossier. Gardez uniquement ce dont vous avez besoin.",
             font=ctk.CTkFont(size=13), text_color=("gray40", "gray65")
@@ -137,7 +137,7 @@ class ZipDropApp(TkinterDnD.Tk):
                 if candidate.is_dir():
                     self._set_source(candidate)
                 else:
-                    messagebox.showwarning("ZipDrop", "Déposez un dossier, pas un fichier.")
+                    messagebox.showwarning("PackSieve", "Déposez un dossier, pas un fichier.")
         except Exception as exc:
             messagebox.showerror("Erreur", str(exc))
 
@@ -243,4 +243,4 @@ class ZipDropApp(TkinterDnD.Tk):
 
 
 if __name__ == "__main__":
-    ZipDropApp().mainloop()
+    PackSieveApp().mainloop()

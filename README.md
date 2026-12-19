@@ -1,6 +1,6 @@
-# ZipDrop
+# PackSieve
 
-ZipDrop est une petite application de bureau locale qui permet de compresser un dossier en archive ZIP, avec une interface graphique simple et la possibilité d'exclure des fichiers ou dossiers.
+PackSieve est une petite application de bureau locale qui permet de compresser un dossier en archive ZIP, avec une interface graphique simple et la possibilité d'exclure des fichiers ou dossiers.
 
 ## Fonctionnalités actuelles
 
@@ -59,7 +59,7 @@ python main.py
 ## Structure du projet
 
 ```text
-ZipDrop/
+PackSieve/
 ├── main.py              # Point d'entrée
 ├── ui.py                # Interface graphique et interactions
 ├── zip_service.py       # Logique ZIP, exclusions et progression
@@ -82,7 +82,7 @@ Par exemple, une future fonctionnalité de mot de passe ZIP pourrait être ajout
 
 ## Créer une application Windows (.exe)
 
-Le script `build_windows.bat` automatise la construction avec PyInstaller. Il crée un exécutable dans `dist/ZipDrop/`.
+Le script `build_windows.bat` automatise la construction avec PyInstaller. Il crée un exécutable dans `dist/PackSieve/`.
 
 1. Activez votre environnement virtuel.
 2. Installez les dépendances et PyInstaller :
@@ -98,7 +98,7 @@ python -m pip install pyinstaller
 .\build_windows.bat
 ```
 
-L'application est générée dans `dist\ZipDrop\ZipDrop.exe`. Le mode `--onedir` est volontaire : il est généralement plus simple à diagnostiquer et à faire évoluer qu'un exécutable monolithique.
+L'application est générée dans `dist\PackSieve\PackSieve.exe`. Le mode `--onedir` est volontaire : il est généralement plus simple à diagnostiquer et à faire évoluer qu'un exécutable monolithique.
 
 ## Icône de l'application
 
