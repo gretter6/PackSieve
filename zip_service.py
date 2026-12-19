@@ -1,4 +1,4 @@
-"""Logique de compression, indépendante de l'interface graphique."""
+"""Compression logic, independent of the graphical interface."""
 from __future__ import annotations
 
 import fnmatch
@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 def _is_excluded(relative_path: str, pattern: str) -> bool:
-    """Compare une règle au chemin relatif complet ou au nom de l'élément."""
+    """Match a rule against the full relative path or the item's name."""
     normalized = relative_path.replace("\\", "/").strip("/")
     name = normalized.rsplit("/", 1)[-1]
     rule = pattern.replace("\\", "/").strip("/")
@@ -16,7 +16,7 @@ def _is_excluded(relative_path: str, pattern: str) -> bool:
 
 
 def count_files(source: Path, exclusions: list[str]) -> int:
-    """Compte les fichiers qui seront ajoutés à l'archive."""
+    """Count the files that will be added to the archive."""
     total = 0
     for current, dirs, filenames in os.walk(source):
         current_path = Path(current)
@@ -43,19 +43,19 @@ def create_zip(
     progress_callback=None,
 ) -> int:
     """
-    Crée une archive ZIP et renvoie le nombre de fichiers ajoutés.
+    Create a ZIP archive and return the number of files added.
 
-    Les règles d'exclusion correspondent au chemin relatif (ex. data/cache)
-    ou au nom de l'élément (ex. .venv, *.log).
+    Exclusion rules match the relative path (e.g. data/cache) or the item's
+    name (e.g. .venv, *.log).
     """
     source = Path(source_dir).expanduser().resolve()
     destination = Path(output_zip).expanduser().resolve()
     rules = [item.strip() for item in (exclusions or []) if item.strip()]
 
     if not source.exists() or not source.is_dir():
-        raise ValueError("Le dossier source n'existe pas ou n'est pas un dossier.")
+        raise ValueError("The source folder does not exist or is not a directory.")
     if destination == source or source in destination.parents:
-        raise ValueError("Le ZIP de sortie ne peut pas être créé à l'intérieur du dossier source.")
+        raise ValueError("The output ZIP cannot be created inside the source folder.")
 
     total = count_files(source, rules)
     completed = 0

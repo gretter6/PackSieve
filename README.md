@@ -1,38 +1,40 @@
 # PackSieve
 
-PackSieve est une petite application de bureau locale qui permet de compresser un dossier en archive ZIP, avec une interface graphique simple et la possibilité d'exclure des fichiers ou dossiers.
+PackSieve is a small, local desktop application for compressing a folder into a ZIP archive. It provides a simple graphical interface and lets you exclude files or folders.
 
-## Fonctionnalités actuelles
+> **AI-generated software:** This application was generated with AI assistance. Review the code and test it carefully before relying on it, especially before using it with important files.
 
-- Sélection d'un dossier avec un sélecteur de fichiers.
-- Glisser-déposer d'un dossier dans la fenêtre.
-- Création d'une archive `.zip` à l'emplacement choisi.
-- Règles d'exclusion personnalisables :
-  - nom de dossier ou de fichier, par exemple `.venv` ou `.git` ;
-  - motif avec joker, par exemple `*.log` ou `*.pyc` ;
-  - chemin relatif, par exemple `data/cache`.
-- Quelques exclusions courantes sont préchargées : `.venv`, `.git`, `__pycache__`, `*.pyc`.
-- Barre de progression et état de la compression.
-- Compression exécutée dans un thread séparé pour garder l'interface réactive.
-- Fenêtre redimensionnable, minimisable et fermable.
+## Features
 
-Tout le traitement est effectué localement. Aucun fichier n'est envoyé sur Internet.
+- Select a folder using a file dialog.
+- Drag and drop a folder into the window.
+- Create a `.zip` archive at the chosen location.
+- Configure exclusion rules:
+  - a file or folder name, such as `.venv` or `.git`;
+  - a wildcard pattern, such as `*.log` or `*.pyc`;
+  - a relative path, such as `data/cache`.
+- Common exclusions are preloaded: `.venv`, `.git`, `__pycache__`, and `*.pyc`.
+- Track compression progress and status.
+- Run compression in a separate thread to keep the interface responsive.
+- Resize, minimize, and close the window.
 
-## Prérequis
+All processing is performed locally. No files are sent over the Internet.
 
-- Python 3.10 ou plus récent recommandé.
-- Windows, macOS ou Linux avec Tkinter disponible.
+## Requirements
+
+- Python 3.10 or later is recommended.
+- Windows, macOS, or Linux with Tkinter available.
 - `pip`.
 
-## Lancer depuis le code source
+## Run from source
 
-Dans un terminal, à la racine du projet :
+From a terminal at the project root, create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Activation de l'environnement :
+Activate the environment:
 
 ```powershell
 # Windows PowerShell
@@ -44,83 +46,83 @@ Activation de l'environnement :
 source .venv/bin/activate
 ```
 
-Installer les dépendances :
+Install the dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Lancer l'application :
+Run the application:
 
 ```bash
 python main.py
 ```
 
-## Structure du projet
+## Project structure
 
 ```text
 PackSieve/
-├── main.py              # Point d'entrée
-├── ui.py                # Interface graphique et interactions
-├── zip_service.py       # Logique ZIP, exclusions et progression
-├── requirements.txt     # Dépendances Python
-├── build_windows.bat    # Exemple de construction Windows
+├── main.py              # Entry point
+├── ui.py                # Graphical interface and interactions
+├── zip_service.py       # ZIP logic, exclusions, and progress
+├── requirements.txt     # Python dependencies
+├── build_windows.bat    # Windows build script
 ├── README.md
 └── assets/
-    └── app_icon.svg     # Icône Lucide existante (Archive)
+    └── app_icon.svg     # Existing Lucide Archive icon
 ```
 
-### Ajouter des fonctionnalités
+### Adding features
 
-La séparation en modules vise à faciliter les évolutions :
+The modules are separated to make future changes easier:
 
-- **Interface** : ajouter les contrôles et interactions dans `ui.py`.
-- **Compression** : ajouter les comportements de fichiers ZIP dans `zip_service.py`.
-- **Démarrage** : `main.py` reste le point d'entrée.
+- **Interface:** Add controls and interactions in `ui.py`.
+- **Compression:** Add ZIP file behavior in `zip_service.py`.
+- **Startup:** Keep `main.py` as the entry point.
 
-Par exemple, une future fonctionnalité de mot de passe ZIP pourrait être ajoutée dans `zip_service.py`, puis exposée par un contrôle dans `ui.py`.
+For example, ZIP password support could be added to `zip_service.py` and exposed through a control in `ui.py`.
 
-## Créer une application Windows (.exe)
+## Build a Windows application (.exe)
 
-Le script `build_windows.bat` automatise la construction avec PyInstaller. Il crée un exécutable dans `dist/PackSieve/`.
+The `build_windows.bat` script automates the build with PyInstaller. It creates the application in `dist/PackSieve/`.
 
-1. Activez votre environnement virtuel.
-2. Installez les dépendances et PyInstaller :
+1. Activate your virtual environment.
+2. Install the dependencies and PyInstaller:
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m pip install pyinstaller
 ```
 
-3. Lancez :
+3. Run:
 
 ```powershell
 .\build_windows.bat
 ```
 
-L'application est générée dans `dist\PackSieve\PackSieve.exe`. Le mode `--onedir` est volontaire : il est généralement plus simple à diagnostiquer et à faire évoluer qu'un exécutable monolithique.
+The application is generated at `dist\PackSieve\PackSieve.exe`. The `--onedir` mode is intentional: it is generally easier to diagnose and maintain than a single-file executable.
 
-## Icône de l'application
+## Application icon
 
-L'icône fournie est l'icône **Archive** de [Lucide](https://lucide.dev/icons/archive), une bibliothèque d'icônes open source (licence ISC). Elle est réutilisée telle quelle, sans création d'un nouveau pictogramme.
+The supplied icon is Lucide's **Archive** icon from [Lucide](https://lucide.dev/icons/archive), an open-source icon library (ISC license). It is reused as-is; no new icon artwork has been created.
 
-PyInstaller attend une icône `.ico` sous Windows. Pour convertir le SVG fourni, vous pouvez utiliser Inkscape :
+PyInstaller expects an `.ico` icon on Windows. You can convert the supplied SVG with Inkscape:
 
 ```powershell
 inkscape assets\app_icon.svg --export-filename=assets\app_icon.png --export-width=256 --export-height=256
 ```
 
-Puis convertir le PNG en ICO avec ImageMagick :
+Then convert the PNG to ICO with ImageMagick:
 
 ```powershell
 magick assets\app_icon.png -define icon:auto-resize=256,128,64,48,32,16 assets\app_icon.ico
 ```
 
-Le script de construction utilise `assets\app_icon.ico` si ce fichier existe. Si vous ne faites pas la conversion, il construit simplement l'application sans icône personnalisée.
+The build script uses `assets\app_icon.ico` if it exists. If you skip the conversion, it builds the application without a custom icon.
 
-## Notes et limites actuelles
+## Current notes and limitations
 
-- Les exclusions sont comparées au chemin relatif ou au nom de chaque élément. Une règle `.venv` exclut donc tous les dossiers portant ce nom, quel que soit leur emplacement.
-- Les liens symboliques ne sont pas suivis volontairement par `os.walk`.
-- L'application ne propose pas encore de prévisualisation du contenu, de profils d'exclusion, de mot de passe ZIP ni d'annulation en cours de compression.
-- La fenêtre utilise la barre de titre native du système : elle peut être déplacée, redimensionnée, minimisée et fermée avec les contrôles habituels.
+- Exclusions are matched against each item's relative path or name. A `.venv` rule therefore excludes every folder with that name, wherever it appears.
+- Symbolic links are intentionally not followed by `os.walk`.
+- The application does not yet support content previews, exclusion profiles, ZIP passwords, or cancellation during compression.
+- The window uses the system's native title bar and can be moved, resized, minimized, and closed using the usual controls.

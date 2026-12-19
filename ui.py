@@ -1,4 +1,4 @@
-"""Interface graphique de PackSieve."""
+"""PackSieve graphical interface."""
 from __future__ import annotations
 
 import queue
@@ -27,7 +27,7 @@ class PackSieveApp(TkinterDnD.Tk):
         self.source_var = tk.StringVar()
         self.output_var = tk.StringVar()
         self.rule_var = tk.StringVar()
-        self.status_var = tk.StringVar(value="Prêt à compresser")
+        self.status_var = tk.StringVar(value="Ready to compress")
         self.events = queue.Queue()
         self.busy = False
         self.rules = [".venv", ".git", "__pycache__", "*.pyc"]
@@ -48,7 +48,7 @@ class PackSieveApp(TkinterDnD.Tk):
         header.pack(fill="x", padx=30, pady=(25, 16))
         ctk.CTkLabel(header, text="PackSieve", font=ctk.CTkFont(size=28, weight="bold")).pack(anchor="w")
         ctk.CTkLabel(
-            header, text="Compressez un dossier. Gardez uniquement ce dont vous avez besoin.",
+            header, text="Compress a folder. Keep only what you need.",
             font=ctk.CTkFont(size=13), text_color=("gray40", "gray65")
         ).pack(anchor="w", pady=(3, 0))
 
@@ -56,7 +56,7 @@ class PackSieveApp(TkinterDnD.Tk):
         content.pack(fill="both", expand=True, padx=30, pady=(0, 20))
         content.grid_columnconfigure(0, weight=1)
 
-        ctk.CTkLabel(content, text="1. Dossier à compresser", font=ctk.CTkFont(size=16, weight="bold")).pack(
+        ctk.CTkLabel(content, text="1. Folder to compress", font=ctk.CTkFont(size=16, weight="bold")).pack(
             anchor="w", padx=20, pady=(20, 10)
         )
 
@@ -67,9 +67,9 @@ class PackSieveApp(TkinterDnD.Tk):
         drop.pack_propagate(False)
         ctk.CTkLabel(drop, text="↓", font=ctk.CTkFont(size=28, weight="bold"),
                      text_color=("#2878d0", "#69aaf5")).pack(pady=(13, 0))
-        ctk.CTkLabel(drop, text="Glissez-déposez un dossier ici",
+        ctk.CTkLabel(drop, text="Drag and drop a folder here",
                      font=ctk.CTkFont(size=14, weight="bold")).pack()
-        ctk.CTkLabel(drop, text="ou sélectionnez-le avec le bouton ci-dessous",
+        ctk.CTkLabel(drop, text="or select it using the button below",
                      font=ctk.CTkFont(size=11), text_color=("gray45", "gray65")).pack(pady=(2, 0))
         drop.drop_target_register(DND_FILES)
         drop.dnd_bind("<<Drop>>", self._on_drop)
@@ -78,16 +78,16 @@ class PackSieveApp(TkinterDnD.Tk):
         source_row.pack(fill="x", padx=20, pady=(10, 4))
         source_row.grid_columnconfigure(0, weight=1)
         self.source_entry = ctk.CTkEntry(source_row, textvariable=self.source_var,
-                                         placeholder_text="Aucun dossier sélectionné", height=36)
+                                         placeholder_text="No folder selected", height=36)
         self.source_entry.grid(row=0, column=0, sticky="ew", padx=(0, 8))
-        ctk.CTkButton(source_row, text="Parcourir…", width=112, height=36,
+        ctk.CTkButton(source_row, text="Browse…", width=112, height=36,
                       command=self._browse_source).grid(row=0, column=1)
 
-        ctk.CTkLabel(content, text="2. Éléments à exclure", font=ctk.CTkFont(size=16, weight="bold")).pack(
+        ctk.CTkLabel(content, text="2. Items to exclude", font=ctk.CTkFont(size=16, weight="bold")).pack(
             anchor="w", padx=20, pady=(22, 8)
         )
         ctk.CTkLabel(
-            content, text="Nom, motif ou chemin relatif (ex. .venv, *.log, data/cache)",
+            content, text="Name, pattern, or relative path (e.g. .venv, *.log, data/cache)",
             font=ctk.CTkFont(size=11), text_color=("gray45", "gray65")
         ).pack(anchor="w", padx=20, pady=(0, 8))
 
@@ -95,25 +95,25 @@ class PackSieveApp(TkinterDnD.Tk):
         rule_row.pack(fill="x", padx=20)
         rule_row.grid_columnconfigure(0, weight=1)
         self.rule_entry = ctk.CTkEntry(rule_row, textvariable=self.rule_var,
-                                       placeholder_text="Ajouter une règle d'exclusion…", height=36)
+                                       placeholder_text="Add an exclusion rule…", height=36)
         self.rule_entry.grid(row=0, column=0, sticky="ew", padx=(0, 8))
         self.rule_entry.bind("<Return>", lambda _event: self._add_rule())
-        ctk.CTkButton(rule_row, text="Ajouter", width=90, height=36,
+        ctk.CTkButton(rule_row, text="Add", width=90, height=36,
                       command=self._add_rule).grid(row=0, column=1)
 
         self.rules_frame = ctk.CTkScrollableFrame(content, height=105, corner_radius=10)
         self.rules_frame.pack(fill="x", padx=20, pady=(10, 0))
 
-        ctk.CTkLabel(content, text="3. Archive de destination", font=ctk.CTkFont(size=16, weight="bold")).pack(
+        ctk.CTkLabel(content, text="3. Destination archive", font=ctk.CTkFont(size=16, weight="bold")).pack(
             anchor="w", padx=20, pady=(20, 8)
         )
         output_row = ctk.CTkFrame(content, fg_color="transparent")
         output_row.pack(fill="x", padx=20)
         output_row.grid_columnconfigure(0, weight=1)
         self.output_entry = ctk.CTkEntry(output_row, textvariable=self.output_var,
-                                         placeholder_text="Emplacement du fichier .zip", height=36)
+                                         placeholder_text="ZIP file location", height=36)
         self.output_entry.grid(row=0, column=0, sticky="ew", padx=(0, 8))
-        ctk.CTkButton(output_row, text="Choisir…", width=112, height=36,
+        ctk.CTkButton(output_row, text="Choose…", width=112, height=36,
                       command=self._browse_output).grid(row=0, column=1)
 
         footer = ctk.CTkFrame(page, fg_color="transparent")
@@ -124,7 +124,7 @@ class PackSieveApp(TkinterDnD.Tk):
         self.status_label = ctk.CTkLabel(footer, textvariable=self.status_var,
                                          font=ctk.CTkFont(size=11), text_color=("gray40", "gray65"))
         self.status_label.pack(anchor="w", pady=(0, 10))
-        self.zip_button = ctk.CTkButton(footer, text="Créer l’archive ZIP", height=44,
+        self.zip_button = ctk.CTkButton(footer, text="Create ZIP archive", height=44,
                                         font=ctk.CTkFont(size=14, weight="bold"),
                                         command=self._start_compression)
         self.zip_button.pack(fill="x")
@@ -137,12 +137,12 @@ class PackSieveApp(TkinterDnD.Tk):
                 if candidate.is_dir():
                     self._set_source(candidate)
                 else:
-                    messagebox.showwarning("PackSieve", "Déposez un dossier, pas un fichier.")
+                    messagebox.showwarning("PackSieve", "Please drop a folder, not a file.")
         except Exception as exc:
-            messagebox.showerror("Erreur", str(exc))
+            messagebox.showerror("Error", str(exc))
 
     def _browse_source(self):
-        selected = filedialog.askdirectory(title="Choisir le dossier à compresser")
+        selected = filedialog.askdirectory(title="Choose a folder to compress")
         if selected:
             self._set_source(Path(selected))
 
@@ -154,8 +154,8 @@ class PackSieveApp(TkinterDnD.Tk):
     def _browse_output(self):
         initial = self.output_var.get().strip() or "archive.zip"
         selected = filedialog.asksaveasfilename(
-            title="Enregistrer l'archive ZIP", defaultextension=".zip",
-            initialfile=Path(initial).name, filetypes=[("Archive ZIP", "*.zip")]
+            title="Save ZIP archive", defaultextension=".zip",
+            initialfile=Path(initial).name, filetypes=[("ZIP archive", "*.zip")]
         )
         if selected:
             self.output_var.set(selected)
@@ -176,13 +176,13 @@ class PackSieveApp(TkinterDnD.Tk):
         for child in self.rules_frame.winfo_children():
             child.destroy()
         if not self.rules:
-            ctk.CTkLabel(self.rules_frame, text="Aucune règle d’exclusion").pack(anchor="w", padx=8, pady=5)
+            ctk.CTkLabel(self.rules_frame, text="No exclusion rules").pack(anchor="w", padx=8, pady=5)
             return
         for rule in self.rules:
             row = ctk.CTkFrame(self.rules_frame, fg_color="transparent")
             row.pack(fill="x", padx=4, pady=2)
             ctk.CTkLabel(row, text=f"•  {rule}", anchor="w").pack(side="left", fill="x", expand=True)
-            ctk.CTkButton(row, text="Retirer", width=68, height=26, fg_color="transparent",
+            ctk.CTkButton(row, text="Remove", width=68, height=26, fg_color="transparent",
                           border_width=1, text_color=("gray20", "gray85"),
                           command=lambda item=rule: self._remove_rule(item)).pack(side="right")
 
@@ -192,16 +192,16 @@ class PackSieveApp(TkinterDnD.Tk):
         source = self.source_var.get().strip()
         output = self.output_var.get().strip()
         if not source or not Path(source).is_dir():
-            messagebox.showwarning("Dossier manquant", "Sélectionnez un dossier valide.")
+            messagebox.showwarning("Missing folder", "Select a valid folder.")
             return
         if not output:
-            messagebox.showwarning("Destination manquante", "Choisissez le fichier ZIP de destination.")
+            messagebox.showwarning("Missing destination", "Choose a destination ZIP file.")
             return
 
         self.busy = True
-        self.zip_button.configure(state="disabled", text="Compression en cours…")
+        self.zip_button.configure(state="disabled", text="Compressing…")
         self.progress.set(0)
-        self.status_var.set("Préparation de l’archive…")
+        self.status_var.set("Preparing archive…")
         rules = list(self.rules)
 
         def worker():
@@ -222,24 +222,24 @@ class PackSieveApp(TkinterDnD.Tk):
                 if event[0] == "progress":
                     _, done, total, relative = event
                     self.progress.set(done / total if total else 1)
-                    self.status_var.set(f"{done}/{total} fichiers — {relative}")
+                    self.status_var.set(f"{done}/{total} files — {relative}")
                 elif event[0] == "success":
                     _, count, output = event
                     self.progress.set(1)
-                    self.status_var.set(f"Terminé — {count} fichier(s) ajouté(s)")
+                    self.status_var.set(f"Done — {count} file(s) added")
                     self._finish()
-                    messagebox.showinfo("Archive créée", f"Votre archive a été créée :\n{output}")
+                    messagebox.showinfo("Archive created", f"Your archive was created:\n{output}")
                 elif event[0] == "error":
                     self._finish()
-                    self.status_var.set("Une erreur est survenue.")
-                    messagebox.showerror("Erreur de compression", event[1])
+                    self.status_var.set("An error occurred.")
+                    messagebox.showerror("Compression error", event[1])
         except queue.Empty:
             pass
         self.after(120, self._poll_events)
 
     def _finish(self):
         self.busy = False
-        self.zip_button.configure(state="normal", text="Créer l’archive ZIP")
+        self.zip_button.configure(state="normal", text="Create ZIP archive")
 
 
 if __name__ == "__main__":

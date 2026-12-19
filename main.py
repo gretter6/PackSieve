@@ -1,4 +1,4 @@
-"""Point d'entrée de PackSieve."""
+"""PackSieve entry point."""
 from ui import PackSieveApp
 
 if __name__ == "__main__":
